@@ -1,0 +1,10 @@
+{
+  "name": "StartGo Transport",
+  "short_name": "StartGo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffcc00",
+  "theme_color": "#0057b8",
+  "orientation": "portrait",
+  "icons": []
+}

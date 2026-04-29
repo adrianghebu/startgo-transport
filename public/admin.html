@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - StartGo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-bg">
+
+<main class="app-screen">
+
+  <section id="adminLogin" class="brand-card">
+    <div class="logo-circle">👨‍💼</div>
+    <h1>Admin Login</h1>
+
+    <input id="adminUser" placeholder="Benutzername">
+    <input id="adminPass" type="password" placeholder="Passwort">
+
+    <button class="primary-btn" onclick="loginAdmin()">Anmelden</button>
+    <button class="secondary-btn" onclick="location.href='index.html'">Zurück</button>
+  </section>
+
+  <section id="adminDashboard" class="hidden">
+    <div class="top-card">
+      <h1>Admin Bereich</h1>
+      <p>StartGo Transport</p>
+    </div>
+
+    <div class="grid-menu">
+      <button onclick="showAdminSection('drivers')">👤 Fahrer</button>
+      <button onclick="showAdminSection('vehicles')">🚚 Fahrzeuge</button>
+      <button onclick="showAdminSection('news')">📢 Neuigkeiten</button>
+      <button onclick="showAdminSection('reports')">📊 Berichte</button>
+    </div>
+
+    <div id="adminContent" class="content-card">
+      <h2>Willkommen</h2>
+      <p>Wähle eine Funktion aus.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

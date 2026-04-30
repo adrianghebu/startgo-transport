@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verlauf</title>
+  <title>Historie</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,39 +12,135 @@
   <main class="home-screen">
 
     <section class="brand-card">
-      <h1>Verlauf</h1>
+      <h1>Historie</h1>
     </section>
 
-    <section class="home-actions" id="historyList">
-    </section>
+    <section id="historyList" class="home-actions"></section>
 
-    <section class="home-actions">
-      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
-        <b>Zurück</b>
-      </button>
-    </section>
+    <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+      <b>Zurück</b>
+    </button>
 
   </main>
 
   <script>
-    const history = JSON.parse(localStorage.getItem("history")) || [];
+    function monthName(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString("de-DE", {
+        month: "long",
+        year: "numeric"
+      });
+    }
 
-    const list = document.getElementById("historyList");
+    function calcCost(entries) {
+      let total = 0;
 
-    if (history.length === 0) {
-      list.innerHTML = "<p>Keine Daten</p>";
-    } else {
-      history.reverse().forEach(day => {
-        const div = document.createElement("div");
-        div.className = "card";
+      entries.forEach(item => {
+        const diesel = Number(item.diesel || 0);
+        const price = Number(item.price || 0);
+        total += diesel * price;
+      });
 
-        div.innerHTML = `
-          <b>${day.date}</b><br>
-          KM: ${day.kmStart} → ${day.kmEnde}<br>
-          Diesel: ${day.dieselLiter} L
+      return total;
+    }
+
+    fetch("/data")
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("historyList");
+
+        const grouped = {};
+
+        Object.keys(data).forEach(date => {
+          const month = monthName(date);
+
+          if (!grouped[month]) {
+            grouped[month] = [];
+          }
+
+          grouped[month].push(date);
+        });
+
+        Object.keys(grouped).reverse().forEach(month => {
+          let monthTotal = 0;
+
+          const monthBox = document.createElement("div");
+          monthBox.className = "brand-card";
+
+          monthBox.innerHTML = `<h1>${month}</h1>`;
+
+          grouped[month].reverse().forEach(date => {
+            const entries = data[date];
+            const dayTotal = calcCost(entries);
+            monthTotal += dayTotal;
+
+            const btn = document.createElement("button");
+            btn.className = "home-btn";
+            btn.innerHTML = `
+              <b>${date}</b><br>
+              Total Diesel: ${dayTotal.toFixed(2)} €
+            `;
+
+            btn.onclick = function () {
+              showDetails(date, entries, btn);
+            };
+
+            monthBox.appendChild(btn);
+          });
+
+          const totalText = document.createElement("p");
+          totalText.innerHTML = `<b>Total Monat: ${monthTotal.toFixed(2)} €</b>`;
+          monthBox.appendChild(totalText);
+
+          container.appendChild(monthBox);
+        });
+      });
+
+    function showDetails(date, entries, element) {
+      let existing = document.getElementById("details-" + date);
+
+      if (existing) {
+        existing.remove();
+        return;
+      }
+
+      const details = document.createElement("div");
+      details.id = "details-" + date;
+      details.className = "brand-card";
+
+      details.innerHTML = `<h1>${date}</h1>`;
+
+      entries.forEach((item, index) => {
+        details.innerHTML += `
+          <p>
+            <b>Eintrag ${index + 1}</b><br>
+            Diesel: ${item.diesel || "-"} L<br>
+            Preis: ${item.price || "-"} €<br>
+            KM Ende: ${item.kmEnd || "-"}<br>
+            Strecke: ${item.problemRoad || "-"}<br>
+            Fahrzeug: ${item.problemCar || "-"}
+          </p>
         `;
+      });
 
-        list.appendChild(div);
+      details.innerHTML += `
+        <button class="home-btn admin" onclick="deleteDay('${date}')">
+          <b>Tag löschen</b>
+        </button>
+      `;
+
+      element.after(details);
+    }
+
+    function deleteDay(date) {
+      if (!confirm("Diesen Tag wirklich löschen?")) return;
+
+      fetch("/data/" + date, {
+        method: "DELETE"
+      })
+      .then(() => {
+        alert("Gelöscht");
+        location.reload();
       });
     }
   </script>

@@ -39,26 +39,25 @@
 
   <script>
     function finishWork() {
-
       const data = {
-        date: new Date().toLocaleDateString("de-DE"),
-        kmStart: localStorage.getItem("kmStart") || "-",
-        kmEnde: document.getElementById("kmEnde").value,
-        dieselLiter: document.getElementById("dieselLiter").value,
-        dieselPreis: document.getElementById("dieselPreis").value,
-        problemStrecke: document.getElementById("problemStrecke").value,
-        problemAuto: document.getElementById("problemAuto").value
+        diesel: document.getElementById("dieselLiter").value,
+        price: document.getElementById("dieselPreis").value,
+        kmEnd: document.getElementById("kmEnde").value,
+        problemRoad: document.getElementById("problemStrecke").value,
+        problemCar: document.getElementById("problemAuto").value
       };
 
-      let history = JSON.parse(localStorage.getItem("history")) || [];
-
-      history.push(data);
-
-      localStorage.setItem("history", JSON.stringify(history));
-
-      alert("Gespeichert");
-
-      location.href = "driver-dashboard.html";
+      fetch("/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        alert("Gespeichert!");
+        location.href = "driver-dashboard.html";
+      });
     }
   </script>
 

@@ -13,44 +13,46 @@
 
     <section class="brand-card">
       <h1>Admin Dashboard</h1>
-      <p id="totalGlobal"></p>
+      <p>Alle Funktionen</p>
     </section>
 
-    <section id="driverList" class="home-actions"></section>
+    <section class="home-actions">
 
-    <button class="home-btn" onclick="logoutAdmin()">
-      <b>Abmelden</b>
-    </button>
+      <button class="home-btn admin" onclick="location.href='drivers.html'">
+        <b>Fahrer verwalten</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='admin-workdata.html'">
+        <b>Arbeitsdaten</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='admin-chat-list.html'">
+        <b>Chat</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='cars.html'">
+        <b>Autos</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='fuel.html'">
+        <b>Kraftstoff Rechner</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='vacation.html'">
+        <b>Urlaub</b>
+      </button>
+
+      <button class="home-btn admin" onclick="location.href='admin-complaints.html'">
+        <b>Beschwerden</b>
+      </button>
+
+      <button class="home-btn" onclick="location.href='index.html'">
+        <b>Abmelden</b>
+      </button>
+
+    </section>
 
   </main>
-
-  <script>
-    function logoutAdmin() {
-      location.href = "index.html";
-    }
-
-    fetch("/drivers")
-      .then(res => res.json())
-      .then(drivers => {
-        const container = document.getElementById("driverList");
-
-        drivers.forEach(user => {
-          const btn = document.createElement("button");
-          btn.className = "home-btn admin";
-
-          btn.innerHTML = `
-            <b>${user}</b><br>
-            Chat öffnen
-          `;
-
-          btn.onclick = () => {
-            location.href = "admin-chat.html?user=" + user;
-          };
-
-          container.appendChild(btn);
-        });
-      });
-  </script>
 
 </body>
 </html>

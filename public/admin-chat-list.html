@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Chat</h1>
+      <p>Fahrer auswählen</p>
+    </section>
+
+    <section id="driverList" class="home-actions"></section>
+
+    <button class="home-btn" onclick="location.href='admin-dashboard.html'">
+      <b>Zurück</b>
+    </button>
+
+  </main>
+
+  <script>
+    fetch("/drivers")
+      .then(res => res.json())
+      .then(drivers => {
+        const list = document.getElementById("driverList");
+
+        drivers.forEach(driver => {
+          const btn = document.createElement("button");
+          btn.className = "home-btn admin";
+          btn.innerHTML = `<b>${driver}</b>`;
+          btn.onclick = () => location.href = "admin-chat.html?user=" + driver;
+          list.appendChild(btn);
+        });
+      });
+  </script>
+
+</body>
+</html>

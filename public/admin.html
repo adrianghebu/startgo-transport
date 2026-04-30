@@ -3,45 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - StartGo</title>
+  <title>Fahrer Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="mobile-bg">
 
-<main class="app-screen">
+  <main class="home-screen">
 
-  <section id="adminLogin" class="brand-card">
-    <div class="logo-circle">👨‍💼</div>
-    <h1>Admin Login</h1>
+    <section class="brand-card">
+      <h1>Fahrer Login</h1>
+    </section>
 
-    <input id="adminUser" placeholder="Benutzername">
-    <input id="adminPass" type="password" placeholder="Passwort">
+    <section class="home-actions">
 
-    <button class="primary-btn" onclick="loginAdmin()">Anmelden</button>
-    <button class="secondary-btn" onclick="location.href='index.html'">Zurück</button>
-  </section>
+      <input type="text" placeholder="Benutzername">
+      <input type="password" placeholder="Passwort">
 
-  <section id="adminDashboard" class="hidden">
-    <div class="top-card">
-      <h1>Admin Bereich</h1>
-      <p>StartGo Transport</p>
-    </div>
+      <button class="home-btn driver" onclick="location.href='driver-dashboard.html'">
+        <b>Anmelden</b>
+      </button>
 
-    <div class="grid-menu">
-      <button onclick="showAdminSection('drivers')">👤 Fahrer</button>
-      <button onclick="showAdminSection('vehicles')">🚚 Fahrzeuge</button>
-      <button onclick="showAdminSection('news')">📢 Neuigkeiten</button>
-      <button onclick="showAdminSection('reports')">📊 Berichte</button>
-    </div>
+    </section>
 
-    <div id="adminContent" class="content-card">
-      <h2>Willkommen</h2>
-      <p>Wähle eine Funktion aus.</p>
-    </div>
-  </section>
+  </main>
 
-</main>
-
-<script src="app.js"></script>
 </body>
 </html>

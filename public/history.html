@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verlauf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Verlauf</h1>
+    </section>
+
+    <section class="home-actions" id="historyList">
+    </section>
+
+    <section class="home-actions">
+      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+        <b>Zurück</b>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const history = JSON.parse(localStorage.getItem("history")) || [];
+
+    const list = document.getElementById("historyList");
+
+    if (history.length === 0) {
+      list.innerHTML = "<p>Keine Daten</p>";
+    } else {
+      history.reverse().forEach(day => {
+        const div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+          <b>${day.date}</b><br>
+          KM: ${day.kmStart} → ${day.kmEnde}<br>
+          Diesel: ${day.dieselLiter} L
+        `;
+
+        list.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>

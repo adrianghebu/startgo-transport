@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Autos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+<main class="home-screen">
+
+  <section class="brand-card">
+    <h1>Autos</h1>
+  </section>
+
+  <section class="home-actions">
+
+    <input id="carName" placeholder="Auto + Kennzeichen">
+
+    <button class="home-btn admin" onclick="addCar()">
+      <b>Hinzufügen</b>
+    </button>
+
+    <div id="list"></div>
+
+    <button class="home-btn" onclick="location.href='admin-dashboard.html'">
+      <b>Zurück</b>
+    </button>
+
+  </section>
+
+</main>
+
+<script>
+let cars = JSON.parse(localStorage.getItem("cars")) || [];
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  cars.forEach((c, i) => {
+    const div = document.createElement("div");
+    div.className = "home-btn";
+    div.innerHTML = c + " 👍";
+    div.onclick = () => removeCar(i);
+    list.appendChild(div);
+  });
+}
+
+function addCar() {
+  const name = document.getElementById("carName").value;
+  if (!name) return;
+
+  cars.push(name);
+  localStorage.setItem("cars", JSON.stringify(cars));
+  render();
+}
+
+function removeCar(i) {
+  cars.splice(i, 1);
+  localStorage.setItem("cars", JSON.stringify(cars));
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

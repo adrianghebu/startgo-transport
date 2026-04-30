@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beschwerden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Beschwerden</h1>
+    </section>
+
+    <section class="home-actions">
+
+      <textarea placeholder="Beschwerde schreiben..."></textarea>
+
+      <button class="home-btn driver" onclick="saveComplaint()">
+        <b>Senden</b>
+      </button>
+
+      <button class="home-btn" onclick="location.href='documents.html'">
+        <b>Zurück</b>
+      </button>
+
+    </section>
+
+  </main>
+
+  <script>
+    function saveComplaint() {
+      alert("Gesendet");
+    }
+  </script>
+
+</body>
+</html>

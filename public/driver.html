@@ -3,84 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fahrer - StartGo</title>
+  <title>Fahrer Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="mobile-bg">
 
-  <main class="app-screen">
+  <main class="home-screen">
 
-    <section id="driverLogin" class="brand-card">
-      <div class="logo-circle">🚚</div>
+    <section class="brand-card">
       <h1>Fahrer Login</h1>
-
-      <input id="driverUser" placeholder="Fahrername">
-      <input id="driverPass" type="password" placeholder="Passwort">
-
-      <button class="primary-btn" onclick="loginDriver()">Anmelden</button>
-      <button class="secondary-btn" onclick="location.href='index.html'">Zurück</button>
     </section>
 
-    <section id="driverDashboard" class="hidden">
-      <div class="top-card">
-        <h1 id="driverName">Fahrer</h1>
-        <p>StartGo Transport</p>
-      </div>
+    <section class="home-actions">
 
-      <div class="grid-menu">
-        <button onclick="showDriverSection('history')">📁 Arbeitstage</button>
-        <button onclick="showDriverSection('documents')">📄 Dokumente</button>
-        <button onclick="showDriverSection('salary')">💶 Gehalt</button>
-        <button onclick="showDriverSection('chat')">💬 Admin Chat</button>
-        <button onclick="showDriverSection('news')">📢 Neuigkeiten</button>
-        <button onclick="showDriverSection('calculator')">⛽ Rechner</button>
-      </div>
+      <input type="text" placeholder="Benutzername">
+      <input type="password" placeholder="Passwort">
 
-      <div id="driverContent" class="content-card">
-        <h2>Willkommen</h2>
-        <p>Wähle eine Funktion oder starte deine Tour mit dem START Button.</p>
-      </div>
+      <button class="home-btn driver" onclick="location.href='driver-dashboard.html'">
+        <b>Anmelden</b>
+      </button>
 
-      <button class="start-float" onclick="toggleWorkPanel()">START</button>
-
-      <div id="workPanel" class="work-panel hidden">
-        <h2>🚚 Tour starten</h2>
-
-        <input id="workVehicle" placeholder="Fahrzeug / Kennzeichen">
-        <input id="workRoute" placeholder="Routennummer">
-        <input id="workDepot" placeholder="Depot">
-        <input id="workArea" placeholder="Liefergebiet">
-        <input id="workKmStart" type="number" placeholder="KM Start">
-        <input id="workPackagesLoaded" type="number" placeholder="Pakete geladen">
-
-        <button class="primary-btn" onclick="startWorkday()">Tour starten</button>
-
-        <h2>🏁 Tour beenden</h2>
-
-        <input id="workKmEnd" type="number" placeholder="KM Ende">
-        <input id="packagesDelivered" type="number" placeholder="Pakete geliefert">
-        <input id="packagesUndelivered" type="number" placeholder="Pakete nicht geliefert">
-        <input id="returns" type="number" placeholder="Retouren">
-
-        <input id="fuelLiters" type="number" placeholder="Liter getankt">
-        <input id="fuelPrice" type="number" step="0.01" placeholder="Preis pro Liter">
-
-        <textarea id="problemsRoute" placeholder="Probleme auf der Strecke"></textarea>
-        <textarea id="problemsPackages" placeholder="Probleme mit Paketen"></textarea>
-        <textarea id="problemsVehicle" placeholder="Probleme mit dem Fahrzeug"></textarea>
-        <textarea id="problemsScannerPrinter" placeholder="Probleme mit Scanner oder Drucker"></textarea>
-        <textarea id="workNotes" placeholder="Notizen"></textarea>
-
-        <label>Fotos vom Arbeitstag</label>
-        <input id="workPhotos" type="file" multiple accept="image/*">
-
-        <button class="primary-btn" onclick="finishWorkday()">Tour beenden & speichern</button>
-        <button class="secondary-btn" onclick="toggleWorkPanel()">Ausblenden</button>
-      </div>
     </section>
 
   </main>
 
-  <script src="app.js"></script>
 </body>
 </html>

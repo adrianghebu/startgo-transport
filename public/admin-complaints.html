@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Beschwerden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+<main class="home-screen">
+
+  <section class="brand-card">
+    <h1>Beschwerden</h1>
+  </section>
+
+  <section class="home-actions" id="list"></section>
+
+  <section class="home-actions">
+    <button class="home-btn" onclick="location.href='admin-dashboard.html'">
+      <b>Zurück</b>
+    </button>
+  </section>
+
+</main>
+
+<script>
+const list = document.getElementById("list");
+
+list.innerHTML = "<p>Hier erscheinen Beschwerden</p>";
+</script>
+
+</body>
+</html>

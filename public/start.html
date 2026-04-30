@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeitsbeginn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Arbeitsbeginn</h1>
+      <p class="welcome" id="todayDate"></p>
+    </section>
+
+    <section class="home-actions">
+
+      <input id="kennzeichen" placeholder="Kennzeichen">
+      <input id="kmStart" type="number" placeholder="KM Fahrzeug">
+      <input id="routeNumber" placeholder="Routennummer">
+
+      <button class="home-btn driver" onclick="startWork()">
+        <b>Arbeit beginnen</b>
+      </button>
+
+      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+        <b>Zurück</b>
+      </button>
+
+    </section>
+
+  </main>
+
+  <script>
+    const date = new Date();
+    document.getElementById("todayDate").innerText =
+      date.toLocaleDateString("de-DE");
+
+    function startWork() {
+      alert("Arbeit wurde gestartet");
+      location.href = "workday.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeit beenden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Arbeit beenden</h1>
+      <p class="welcome">Tagesabschluss</p>
+    </section>
+
+    <section class="home-actions">
+
+      <input id="dieselLiter" type="number" placeholder="Diesel Liter">
+      <input id="dieselPreis" type="number" step="0.01" placeholder="Diesel Preis pro Liter">
+      <input id="kmEnde" type="number" placeholder="KM Ende">
+
+      <textarea id="problemStrecke" placeholder="Probleme auf der Strecke"></textarea>
+      <textarea id="problemAuto" placeholder="Probleme mit dem Fahrzeug"></textarea>
+
+      <button class="home-btn driver" onclick="finishWork()">
+        <b>Arbeit beenden</b>
+      </button>
+
+      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+        <b>Zurück</b>
+      </button>
+
+    </section>
+
+  </main>
+
+  <script>
+    function finishWork() {
+
+      const data = {
+        date: new Date().toLocaleDateString("de-DE"),
+        kmStart: localStorage.getItem("kmStart") || "-",
+        kmEnde: document.getElementById("kmEnde").value,
+        dieselLiter: document.getElementById("dieselLiter").value,
+        dieselPreis: document.getElementById("dieselPreis").value,
+        problemStrecke: document.getElementById("problemStrecke").value,
+        problemAuto: document.getElementById("problemAuto").value
+      };
+
+      let history = JSON.parse(localStorage.getItem("history")) || [];
+
+      history.push(data);
+
+      localStorage.setItem("history", JSON.stringify(history));
+
+      alert("Gespeichert");
+
+      location.href = "driver-dashboard.html";
+    }
+  </script>
+
+</body>
+</html>

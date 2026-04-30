@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Urlaub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+<main class="home-screen">
+
+  <section class="brand-card">
+    <h1>Urlaub</h1>
+  </section>
+
+  <section class="home-actions">
+
+    <input id="name" placeholder="Fahrer">
+    <input id="days" placeholder="Tage">
+
+    <button class="home-btn admin" onclick="save()">
+      <b>Speichern</b>
+    </button>
+
+    <div id="list"></div>
+
+    <button class="home-btn" onclick="location.href='admin-dashboard.html'">
+      <b>Zurück</b>
+    </button>
+
+  </section>
+
+</main>
+
+<script>
+let data = JSON.parse(localStorage.getItem("vacation")) || [];
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  data.forEach(v => {
+    const div = document.createElement("div");
+    div.className = "home-btn";
+    div.innerText = v.name + " - " + v.days + " Tage";
+    list.appendChild(div);
+  });
+}
+
+function save() {
+  const name = document.getElementById("name").value;
+  const days = document.getElementById("days").value;
+
+  data.push({name, days});
+  localStorage.setItem("vacation", JSON.stringify(data));
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

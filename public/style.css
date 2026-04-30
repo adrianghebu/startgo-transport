@@ -4,115 +4,106 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #e9eef3, #d7dde5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #fff;
   min-height: 100vh;
 }
 
-/* FUNDAL APPLE BLUR */
 .mobile-bg {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 24px;
 }
 
 .home-screen {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
 }
 
-/* CARD PRINCIPAL */
 .brand-card {
-  background: rgba(255,255,255,0.65);
-  backdrop-filter: blur(20px);
-  border-radius: 30px;
-  padding: 30px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 32px;
+  padding: 36px 24px;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-  margin-bottom: 25px;
-  animation: fadeIn 0.6s ease;
+  margin-bottom: 28px;
 }
 
 .logo-circle {
-  width: 80px;
-  height: 80px;
-  margin: auto;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #007aff, #00c6ff);
+  background: #0a84ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
-  color: white;
-  margin-bottom: 15px;
-}
-
-h1 {
-  margin: 5px 0;
-  font-size: 28px;
-  color: #111;
+  font-size: 42px;
+  margin: 0 auto 22px;
 }
 
 .welcome {
-  color: #555;
+  color: #b8b8b8;
+  font-size: 22px;
+  margin: 0 0 12px;
+  font-weight: 300;
 }
 
-.subtitle {
-  font-size: 14px;
-  color: #666;
+h1 {
+  font-size: 36px;
+  font-weight: 500;
+  margin: 0;
 }
 
-/* BUTOANE */
 .home-actions {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 
 .home-btn {
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(20px);
-  border: none;
-  padding: 18px;
-  border-radius: 25px;
+  width: 100%;
+  min-height: 95px;
+  border: 1px solid #2a2a2a;
+  background: #111;
+  color: #fff;
+  border-radius: 28px;
+  padding: 22px;
   text-align: left;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-  transition: 0.3s;
+  font-size: 26px;
+  font-weight: 400;
 }
 
 .home-btn span {
-  font-size: 28px;
-  display: block;
-  margin-bottom: 5px;
+  font-size: 34px;
+  margin-right: 12px;
 }
 
-.home-btn small {
-  color: #666;
-}
-
-.home-btn:hover {
-  transform: scale(1.03);
+.home-btn b {
+  font-weight: 500;
 }
 
 .driver {
-  border-left: 5px solid #007aff;
+  border-left: 6px solid #0a84ff;
 }
 
 .admin {
-  border-left: 5px solid #ff3b30;
+  border-left: 6px solid #ff375f;
 }
 
-/* ANIMAȚIE */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+input,
+textarea {
+  width: 100%;
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 18px;
+  padding: 16px;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+button {
+  cursor: pointer;
 }

@@ -4,17 +4,22 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  background: #000;
-  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Arial, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
   min-height: 100vh;
 }
 
 .mobile-bg {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   padding: 24px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(0, 113, 227, 0.12), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(52, 199, 89, 0.10), transparent 35%),
+    #f5f5f7;
 }
 
 .home-screen {
@@ -23,87 +28,161 @@ body {
 }
 
 .brand-card {
-  background: #111;
-  border: 1px solid #2a2a2a;
-  border-radius: 32px;
-  padding: 36px 24px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 34px;
+  padding: 34px 24px;
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
 }
 
 .logo-circle {
   width: 92px;
   height: 92px;
   border-radius: 50%;
-  background: #0a84ff;
+  background: linear-gradient(135deg, #0071e3, #5ac8fa);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 42px;
   margin: 0 auto 22px;
+  box-shadow: 0 14px 30px rgba(0,113,227,0.28);
 }
 
 .welcome {
-  color: #b8b8b8;
-  font-size: 22px;
+  color: #6e6e73;
+  font-size: 20px;
   margin: 0 0 12px;
   font-weight: 300;
 }
 
 h1 {
-  font-size: 36px;
-  font-weight: 500;
+  font-size: 34px;
+  font-weight: 600;
   margin: 0;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 22px 0 12px;
+}
+
+p {
+  color: #6e6e73;
+  line-height: 1.4;
 }
 
 .home-actions {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .home-btn {
   width: 100%;
-  min-height: 95px;
-  border: 1px solid #2a2a2a;
-  background: #111;
-  color: #fff;
-  border-radius: 28px;
-  padding: 22px;
+  min-height: 76px;
+  border: none;
+  background: rgba(255,255,255,0.92);
+  color: #1d1d1f;
+  border-radius: 26px;
+  padding: 20px;
   text-align: left;
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 400;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.07);
+  transition: 0.2s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.12);
+}
+
+.home-btn:active {
+  transform: scale(0.98);
 }
 
 .home-btn span {
-  font-size: 34px;
-  margin-right: 12px;
+  font-size: 30px;
+  margin-right: 10px;
 }
 
 .home-btn b {
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.driver {
-  border-left: 6px solid #0a84ff;
+.home-btn.driver {
+  border-left: 6px solid #0071e3;
 }
 
-.admin {
-  border-left: 6px solid #ff375f;
+.home-btn.admin {
+  border-left: 6px solid #34c759;
 }
 
 input,
 textarea {
   width: 100%;
-  background: #111;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 18px;
-  padding: 16px;
+  background: rgba(255,255,255,0.95);
+  color: #1d1d1f;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 22px;
+  padding: 17px 18px;
   font-size: 18px;
   margin-bottom: 14px;
+  outline: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 4px rgba(0,113,227,0.16);
+}
+
+small {
+  color: #8e8e93;
 }
 
 button {
   cursor: pointer;
+}
+
+#list,
+#messages,
+#historyList,
+#driverList,
+#adminList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .mobile-bg {
+    padding: 18px;
+  }
+
+  .brand-card {
+    border-radius: 30px;
+    padding: 30px 22px;
+  }
+
+  h1 {
+    font-size: 31px;
+  }
+
+  .home-btn {
+    font-size: 20px;
+    border-radius: 24px;
+  }
 }

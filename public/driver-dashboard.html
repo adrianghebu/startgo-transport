@@ -29,9 +29,28 @@
         <b>Verlauf</b>
       </button>
 
+      <button class="home-btn driver" onclick="location.href='chat.html'">
+        <b>Chat</b>
+      </button>
+
+      <button class="home-btn" onclick="logout()">
+        <b>Abmelden</b>
+      </button>
+
     </section>
 
   </main>
+
+  <script>
+    if (!localStorage.getItem("user")) {
+      location.href = "driver.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      location.href = "index.html";
+    }
+  </script>
 
 </body>
 </html>

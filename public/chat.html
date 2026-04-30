@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mobile-bg">
+
+  <main class="home-screen">
+
+    <section class="brand-card">
+      <h1>Chat Admin</h1>
+    </section>
+
+    <section id="messages" class="home-actions"></section>
+
+    <section class="home-actions">
+      <input id="msg" placeholder="Nachricht...">
+
+      <button class="home-btn driver" onclick="sendMessage()">
+        <b>Senden</b>
+      </button>
+
+      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+        <b>Zurück</b>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const username = localStorage.getItem("user");
+
+    if (!username) {
+      location.href = "driver.html";
+    }
+
+    function loadChat() {
+      fetch("/chat/" + username)
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById("messages");
+          container.innerHTML = "";
+
+          data.forEach(msg => {
+            const div = document.createElement("div");
+            div.className = "home-btn";
+
+            div.innerHTML = `
+              <b>${msg.from}</b><br>
+              ${msg.message}<br>
+              <small>${msg.time}</small>
+            `;
+
+            container.appendChild(div);
+          });
+        });
+    }
+
+    function sendMessage() {
+      const message = document.getElementById("msg").value;
+
+      if (!message) return;
+
+      fetch("/chat/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          username: username,
+          from: username,
+          message: message
+        })
+      })
+      .then(() => {
+        document.getElementById("msg").value = "";
+        loadChat();
+      });
+    }
+
+    loadChat();
+    setInterval(loadChat, 2000);
+  </script>
+
+</body>
+</html>

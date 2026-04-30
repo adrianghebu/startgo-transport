@@ -24,6 +24,12 @@
   </main>
 
   <script>
+    const username = localStorage.getItem("user");
+
+    if (!username) {
+      location.href = "driver.html";
+    }
+
     function monthName(dateString) {
       const date = new Date(dateString);
       return date.toLocaleDateString("de-DE", {
@@ -36,15 +42,13 @@
       let total = 0;
 
       entries.forEach(item => {
-        const diesel = Number(item.diesel || 0);
-        const price = Number(item.price || 0);
-        total += diesel * price;
+        total += (Number(item.diesel || 0) * Number(item.price || 0));
       });
 
       return total;
     }
 
-    fetch("/data")
+    fetch("/data/" + username)
       .then(res => res.json())
       .then(data => {
         const container = document.getElementById("historyList");
@@ -54,20 +58,16 @@
         Object.keys(data).forEach(date => {
           const month = monthName(date);
 
-          if (!grouped[month]) {
-            grouped[month] = [];
-          }
-
+          if (!grouped[month]) grouped[month] = [];
           grouped[month].push(date);
         });
 
         Object.keys(grouped).reverse().forEach(month => {
           let monthTotal = 0;
 
-          const monthBox = document.createElement("div");
-          monthBox.className = "brand-card";
-
-          monthBox.innerHTML = `<h1>${month}</h1>`;
+          const box = document.createElement("div");
+          box.className = "brand-card";
+          box.innerHTML = `<h1>${month}</h1>`;
 
           grouped[month].reverse().forEach(date => {
             const entries = data[date];
@@ -78,21 +78,19 @@
             btn.className = "home-btn";
             btn.innerHTML = `
               <b>${date}</b><br>
-              Total Diesel: ${dayTotal.toFixed(2)} €
+              ${dayTotal.toFixed(2)} €
             `;
 
-            btn.onclick = function () {
-              showDetails(date, entries, btn);
-            };
+            btn.onclick = () => showDetails(date, entries, btn);
 
-            monthBox.appendChild(btn);
+            box.appendChild(btn);
           });
 
           const totalText = document.createElement("p");
           totalText.innerHTML = `<b>Total Monat: ${monthTotal.toFixed(2)} €</b>`;
-          monthBox.appendChild(totalText);
+          box.appendChild(totalText);
 
-          container.appendChild(monthBox);
+          container.appendChild(box);
         });
       });
 
@@ -110,38 +108,18 @@
 
       details.innerHTML = `<h1>${date}</h1>`;
 
-      entries.forEach((item, index) => {
+      entries.forEach((item, i) => {
         details.innerHTML += `
           <p>
-            <b>Eintrag ${index + 1}</b><br>
-            Diesel: ${item.diesel || "-"} L<br>
-            Preis: ${item.price || "-"} €<br>
-            KM Ende: ${item.kmEnd || "-"}<br>
-            Strecke: ${item.problemRoad || "-"}<br>
-            Fahrzeug: ${item.problemCar || "-"}
+            <b>Eintrag ${i + 1}</b><br>
+            Diesel: ${item.diesel} L<br>
+            Preis: ${item.price} €<br>
+            KM: ${item.kmEnd}<br>
           </p>
         `;
       });
 
-      details.innerHTML += `
-        <button class="home-btn admin" onclick="deleteDay('${date}')">
-          <b>Tag löschen</b>
-        </button>
-      `;
-
       element.after(details);
-    }
-
-    function deleteDay(date) {
-      if (!confirm("Diesen Tag wirklich löschen?")) return;
-
-      fetch("/data/" + date, {
-        method: "DELETE"
-      })
-      .then(() => {
-        alert("Gelöscht");
-        location.reload();
-      });
     }
   </script>
 

@@ -39,6 +39,14 @@
 
   <script>
     function finishWork() {
+      const username = localStorage.getItem("user");
+
+      if (!username) {
+        alert("Bitte erneut anmelden");
+        location.href = "driver.html";
+        return;
+      }
+
       const data = {
         diesel: document.getElementById("dieselLiter").value,
         price: document.getElementById("dieselPreis").value,
@@ -52,7 +60,10 @@
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({
+          username: username,
+          data: data
+        })
       })
       .then(() => {
         alert("Gespeichert!");

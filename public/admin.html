@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fahrer Login</title>
+  <title>Admin Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,21 +12,51 @@
   <main class="home-screen">
 
     <section class="brand-card">
-      <h1>Fahrer Login</h1>
+      <h1>Admin Login</h1>
     </section>
 
     <section class="home-actions">
 
-      <input type="text" placeholder="Benutzername">
-      <input type="password" placeholder="Passwort">
+      <input id="username" placeholder="Benutzername">
+      <input id="password" type="password" placeholder="Passwort">
 
-      <button class="home-btn driver" onclick="location.href='driver-dashboard.html'">
+      <button class="home-btn admin" onclick="login()">
         <b>Anmelden</b>
       </button>
 
     </section>
 
   </main>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      fetch("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        return res.json();
+      })
+      .then(data => {
+        if (data.role !== "admin") {
+          alert("Kein Admin");
+          return;
+        }
+
+        location.href = "admin-dashboard.html";
+      })
+      .catch(() => {
+        alert("Falsche Daten");
+      });
+    }
+  </script>
 
 </body>
 </html>

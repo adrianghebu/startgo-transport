@@ -17,16 +17,48 @@
 
     <section class="home-actions">
 
-      <input type="text" placeholder="Benutzername">
-      <input type="password" placeholder="Passwort">
+      <input id="username" placeholder="Benutzername">
 
-      <button class="home-btn driver" onclick="location.href='driver-dashboard.html'">
+      <input id="password" type="password" placeholder="Passwort">
+
+      <button class="home-btn driver" onclick="login()">
         <b>Anmelden</b>
       </button>
 
     </section>
 
   </main>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      fetch("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        return res.json();
+      })
+      .then(data => {
+        if (data.role !== "driver") {
+          alert("Kein Fahrer");
+          return;
+        }
+
+        localStorage.setItem("user", username);
+        location.href = "driver-dashboard.html";
+      })
+      .catch(() => {
+        alert("Falsche Daten");
+      });
+    }
+  </script>
 
 </body>
 </html>

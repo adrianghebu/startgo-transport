@@ -2,69 +2,104 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Fahrer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fahrer Verwaltung</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="mobile-bg">
 
-<main class="home-screen">
+  <main class="home-screen">
 
-  <section class="brand-card">
-    <h1>Fahrer</h1>
-  </section>
+    <section class="brand-card">
+      <h1>Fahrer</h1>
+    </section>
 
-  <section class="home-actions">
+    <section class="home-actions">
 
-    <input id="driverName" placeholder="Neuer Fahrer">
+      <input id="newUser" placeholder="Neuer Fahrer">
+      <input id="newPass" placeholder="Passwort">
 
-    <button class="home-btn admin" onclick="addDriver()">
-      <b>Hinzufügen</b>
-    </button>
+      <button class="home-btn admin" onclick="addDriver()">
+        <b>Fahrer hinzufügen</b>
+      </button>
 
-    <div id="list"></div>
+      <div id="list"></div>
 
-    <button class="home-btn" onclick="location.href='admin-dashboard.html'">
-      <b>Zurück</b>
-    </button>
+      <button class="home-btn" onclick="location.href='admin-dashboard.html'">
+        <b>Zurück</b>
+      </button>
 
-  </section>
+    </section>
 
-</main>
+  </main>
 
-<script>
-let drivers = JSON.parse(localStorage.getItem("drivers")) || [];
+  <script>
+    function loadDrivers() {
+      fetch("/drivers")
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById("list");
+          list.innerHTML = "";
 
-function render() {
-  const list = document.getElementById("list");
-  list.innerHTML = "";
+          data.forEach(driver => {
+            const box = document.createElement("div");
+            box.className = "home-btn admin";
 
-  drivers.forEach((d, i) => {
-    const div = document.createElement("div");
-    div.className = "home-btn";
-    div.innerHTML = d + " ❌";
-    div.onclick = () => removeDriver(i);
-    list.appendChild(div);
-  });
-}
+            box.innerHTML = `
+              <b>${driver}</b><br><br>
+              <button class="home-btn" onclick="deleteDriver('${driver}')">
+                <b>Fahrer löschen</b>
+              </button>
+            `;
 
-function addDriver() {
-  const name = document.getElementById("driverName").value;
-  if (!name) return;
+            list.appendChild(box);
+          });
+        });
+    }
 
-  drivers.push(name);
-  localStorage.setItem("drivers", JSON.stringify(drivers));
-  render();
-}
+    function addDriver() {
+      const username = document.getElementById("newUser").value;
+      const password = document.getElementById("newPass").value;
 
-function removeDriver(i) {
-  drivers.splice(i, 1);
-  localStorage.setItem("drivers", JSON.stringify(drivers));
-  render();
-}
+      if (!username || !password) {
+        alert("Bitte Benutzername und Passwort eingeben");
+        return;
+      }
 
-render();
-</script>
+      fetch("/drivers", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        alert("Fahrer hinzugefügt");
+        document.getElementById("newUser").value = "";
+        document.getElementById("newPass").value = "";
+        loadDrivers();
+      })
+      .catch(() => {
+        alert("Fehler: Fahrer existiert bereits oder Daten fehlen");
+      });
+    }
+
+    function deleteDriver(username) {
+      if (!confirm("Fahrer wirklich löschen?")) return;
+
+      fetch("/drivers/" + username, {
+        method: "DELETE"
+      })
+      .then(() => {
+        alert("Fahrer gelöscht");
+        loadDrivers();
+      });
+    }
+
+    loadDrivers();
+  </script>
 
 </body>
 </html>

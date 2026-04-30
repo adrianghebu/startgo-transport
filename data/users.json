@@ -3,10 +3,8 @@
     "password": "admin123",
     "role": "admin"
   },
-  "adrianghebu": {
-    "password": "adriandhl",
-    "role": "driver",
-    "fullName": "Adrian",
-    "phone": "1727054181"
+  "test": {
+    "password": "1234",
+    "role": "driver"
   }
 }

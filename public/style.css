@@ -159,13 +159,50 @@ button {
 }
 
 #list,
-#messages,
 #historyList,
 #driverList,
 #adminList {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* CHAT WHATSAPP STYLE */
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 16px;
+  line-height: 1.35;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.msg.admin {
+  align-self: flex-start;
+  background: #e5e5ea;
+  color: #000;
+  border-bottom-left-radius: 6px;
+}
+
+.msg.driver {
+  align-self: flex-end;
+  background: #0071e3;
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+.msg small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.75;
 }
 
 @media (max-width: 480px) {

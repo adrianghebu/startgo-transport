@@ -12,55 +12,52 @@
   <main class="home-screen">
 
     <section class="brand-card">
-      <h1>Chat Admin</h1>
+      <h1>Chat</h1>
     </section>
 
-    <section id="messages" class="home-actions"></section>
-
     <section class="home-actions">
+
+      <div id="messages"></div>
+
       <input id="msg" placeholder="Nachricht...">
 
-      <button class="home-btn driver" onclick="sendMessage()">
+      <button class="home-btn driver" onclick="sendMsg()">
         <b>Senden</b>
       </button>
 
-      <button class="home-btn" onclick="location.href='driver-dashboard.html'">
+      <button class="home-btn" onclick="goBack()">
         <b>Zurück</b>
       </button>
+
     </section>
 
   </main>
 
   <script>
-    const username = localStorage.getItem("user");
 
-    if (!username) {
-      location.href = "driver.html";
-    }
+    const user = localStorage.getItem("user") || "admin";
 
-    function loadChat() {
-      fetch("/chat/" + username)
+    function load() {
+      fetch("/chat/" + user)
         .then(res => res.json())
         .then(data => {
-          const container = document.getElementById("messages");
-          container.innerHTML = "";
+          const box = document.getElementById("messages");
+          box.innerHTML = "";
 
-          data.forEach(msg => {
-            const div = document.createElement("div");
-            div.className = "home-btn";
-
-            div.innerHTML = `
-              <b>${msg.from}</b><br>
-              ${msg.message}<br>
-              <small>${msg.time}</small>
+          data.forEach(m => {
+            box.innerHTML += `
+              <div class="msg ${m.from}">
+                ${m.message}
+                <small>${m.time}</small>
+              </div>
             `;
-
-            container.appendChild(div);
           });
+
+          box.scrollTop = box.scrollHeight;
         });
     }
 
-    function sendMessage() {
+    function sendMsg() {
       const message = document.getElementById("msg").value;
 
       if (!message) return;
@@ -71,19 +68,28 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          username: username,
-          from: username,
-          message: message
+          username: user,
+          from: user === "admin" ? "admin" : "driver",
+          message
         })
       })
       .then(() => {
         document.getElementById("msg").value = "";
-        loadChat();
+        load();
       });
     }
 
-    loadChat();
-    setInterval(loadChat, 2000);
+    function goBack() {
+      if (user === "admin") {
+        location.href = "admin-dashboard.html";
+      } else {
+        location.href = "driver-dashboard.html";
+      }
+    }
+
+    setInterval(load, 2000);
+    load();
+
   </script>
 
 </body>

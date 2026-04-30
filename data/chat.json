@@ -4,6 +4,16 @@
       "from": "test",
       "message": "test 9 02",
       "time": "30.4.2026, 21:02:54"
+    },
+    {
+      "from": "driver",
+      "message": "gata",
+      "time": "30.4.2026, 21:26:20"
+    },
+    {
+      "from": "driver",
+      "message": "awb 2372",
+      "time": "30.4.2026, 21:26:33"
     }
   ]
 }
